@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DENİZ GEAR | Pro Gaming Solutions</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Rajdhani:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #f8f9fa;
+            --card-bg: rgba(255, 255, 255, 0.9);
+            --accent-color: #007bff;
+            --accent-glow: rgba(0, 123, 255, 0.2);
+            --text-main: #1a1a1a;
+            --text-dim: #666666;
+            --nav-bg: rgba(255, 255, 255, 0.9);
+            --transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+            --glass-border: rgba(0, 0, 0, 0.08);
+        }
+
+        body {
+            margin: 0; padding: 0; 
+            background: radial-gradient(circle at top center, #ffffff 0%, #f0f2f5 100%);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif; scroll-behavior: smooth; overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        h1, h2, h3 { font-family: 'Rajdhani', sans-serif; text-transform: uppercase; margin: 0; }
+
+        nav {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 0 5%; height: 70px; background: var(--nav-bg); backdrop-filter: blur(20px);
+            position: fixed; width: 100%; top: 0; z-index: 1000; border-bottom: 1px solid var(--glass-border); box-sizing: border-box;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .logo { font-size: 1.5rem; font-weight: 700; color: var(--accent-color); cursor: pointer; letter-spacing: 2px; }
+        .nav-actions { display: flex; align-items: center; gap: 15px; }
+        
+        .search-container { position: relative; }
+        .search-input {
+            padding: 8px 15px; border-radius: 50px; border: 1px solid var(--glass-border);
+            background: rgba(0,0,0,0.03); font-family: 'Inter', sans-serif; font-size: 0.85rem;
+            transition: var(--transition); width: 150px;
+        }
+        .search-input:focus {
+            width: 220px; background: #fff; border-color: var(--accent-color); outline: none;
+            box-shadow: 0 0 15px var(--accent-glow);
+        }
+
+        .login-trigger, .cart-status { cursor: pointer; font-weight: 600; font-size: 0.85rem; transition: var(--transition); color: var(--text-main); }
+        .cart-status { background: rgba(0,0,0,0.03); padding: 8px 18px; border-radius: 50px; border: 1px solid var(--glass-border); }
+        .cart-status:hover { border-color: var(--accent-color); background: rgba(0, 123, 255, 0.05); }
+
+        .category-filter { display: flex; justify-content: center; gap: 10px; margin-bottom: 30px; flex-wrap: wrap; }
+        .filter-btn {
+            padding: 10px 20px; border-radius: 50px; border: 1px solid var(--glass-border);
+            background: white; color: var(--text-main); cursor: pointer; font-weight: 600;
+            font-family: 'Rajdhani'; letter-spacing: 1px; transition: var(--transition);
+        }
+        .filter-btn.active {
+            background: var(--accent-color); color: white; border-color: var(--accent-color);
+            box-shadow: 0 4px 15px var(--accent-glow);
+        }
+
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(12px);
+            display: none; justify-content: center; align-items: center;
+            z-index: 3000; padding: 20px; box-sizing: border-box;
+        }
+
+        .modal-content {
+            background: #ffffff; padding: 40px; border: 1px solid var(--glass-border);
+            border-radius: 16px; width: 100%; max-width: 450px; position: relative;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.1);
+            color: var(--text-main);
+        }
+
+        input {
+            width: 100%; padding: 14px; margin: 8px 0; background: #fdfdfd;
+            border: 1px solid #ddd; color: #333; border-radius: 8px; box-sizing: border-box;
+            transition: var(--transition);
+        }
+        input:focus { border-color: var(--accent-color); outline: none; background: #fff; box-shadow: 0 0 15px rgba(0, 123, 255, 0.1); }
+
+        label { font-size: 0.7rem; color: var(--accent-color); font-weight: bold; text-transform: uppercase; margin-top: 10px; display: block; opacity: 0.8; }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+
+        .hero { height: 35vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; margin-top: 70px; }
+        .hero h1 { 
+            font-size: 4.5rem; letter-spacing: 12px; 
+            background: linear-gradient(to bottom, #1a1a1a 40%, var(--accent-color));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+
+        .container { padding: 40px 5%; max-width: 1400px; margin: 0 auto; }
+        .product-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; }
+
+        .card { 
+            background: var(--card-bg); border: 1px solid var(--glass-border); 
+            padding: 25px; border-radius: 20px; transition: var(--transition); 
+            backdrop-filter: blur(10px); overflow: hidden;
+            display: flex; flex-direction: column;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+        }
+        .card:hover { border-color: var(--accent-color); transform: translateY(-10px); box-shadow: 0 15px 35px rgba(0,0,0,0.08); }
+        
+        .card img {
+            width: 100%; height: 180px; object-fit: contain; margin-bottom: 20px; border-radius: 12px;
+            background: #fcfcfc;
+        }
+
+        .price { 
+            font-family: 'Rajdhani'; font-size: 1.6rem; font-weight: 700; margin: 15px 0;
+            color: #1a1a1a;
+        }
+
+        .buy-btn {
+            width: 100%; padding: 14px; background: transparent; border: 1px solid #1a1a1a;
+            color: #1a1a1a; font-weight: 700; cursor: pointer; border-radius: 8px; transition: var(--transition);
+            letter-spacing: 1px; margin-top: auto;
+        }
+        .buy-btn:hover { background: #1a1a1a; color: white; }
+
+        #cart-panel {
+            position: fixed; right: -100%; top: 0; width: 380px; height: 100%;
+            background: rgba(255, 255, 255, 0.98); backdrop-filter: blur(25px);
+            z-index: 2500; transition: 0.5s cubic-bezier(0.4, 0, 0.2, 1); padding: 40px;
+            box-sizing: border-box; border-left: 1px solid var(--glass-border);
+            box-shadow: -10px 0 30px rgba(0,0,0,0.05);
+            color: var(--text-main);
+        }
+        #cart-panel.active { right: 0; }
+        .cart-item { display: flex; justify-content: space-between; padding: 15px 0; border-bottom: 1px solid rgba(0,0,0,0.05); font-size: 0.95rem; }
+
+        #toast {
+            position: fixed; bottom: 30px; right: 30px; background: #1a1a1a; color: white;
+            padding: 15px 30px; border-radius: 10px; font-weight: bold; transform: translateY(150px); 
+            transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); z-index: 5000; box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        #toast.visible { transform: translateY(0); }
+        .close-btn { cursor: pointer; color: var(--text-dim); float: right; font-size: 1.2rem; transition: 0.3s; }
+        .close-btn:hover { color: var(--text-main); transform: rotate(90deg); }
+
+        /* FOOTER STİLLERİ */
+        footer {
+            background: #fff;
+            border-top: 1px solid var(--glass-border);
+            padding: 60px 5% 30px 5%;
+            margin-top: 80px;
+        }
+        .footer-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+        }
+        .footer-col h4 {
+            font-size: 1rem;
+            margin-bottom: 20px;
+            color: var(--accent-color);
+        }
+        .footer-col ul { list-style: none; padding: 0; margin: 0; }
+        .footer-col ul li { margin-bottom: 12px; font-size: 0.9rem; color: var(--text-dim); cursor: pointer; transition: 0.3s; }
+        .footer-col ul li:hover { color: var(--accent-color); }
+        .footer-copy {
+            text-align: center;
+            padding-top: 40px;
+            margin-top: 40px;
+            border-top: 1px solid var(--glass-border);
+            font-size: 0.8rem;
+            color: var(--text-dim);
+            letter-spacing: 1px;
+        }
+
+        @keyframes cardIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="toast">İşlem Başarılı!</div>
+
+    <div class="modal-overlay" id="videoModal">
+        <div class="modal-content" style="max-width: 1500px; padding: 10px; background: #fff; line-height: 0;">
+            <span class="close-btn" onclick="closeVideo()">✕</span>
+            <video id="promoVideo" width="100%" controls>
+                <source src="/home/hp/İndirilenler/occ.mp4" type="video/mp4">
+                Tarayıcınız video oynatmayı desteklemiyor.
+            </video>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="loginModal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModals()">✕</span>
+            <h2>GİRİŞ YAP</h2>
+            <p style="color: var(--text-dim); font-size: 0.8rem; margin-bottom: 20px;">Deneyimini özelleştirmek için oturum aç.</p>
+            <input type="email" id="loginEmail" placeholder="E-posta Adresi">
+            <input type="password" placeholder="Şifre">
+            <button class="buy-btn" onclick="handleLogin()" style="margin-top: 10px; background: var(--accent-color); color: white; border: none;">GİRİŞ YAP</button>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="checkoutModal">
+        <div class="modal-content" style="max-width: 500px;">
+            <span class="close-btn" onclick="closeModals()">✕</span>
+            <h2>ÖDEME VE TESLİMAT</h2>
+            <form id="paymentForm" onsubmit="handlePayment(event)">
+                <label>Teslimat Adresi</label>
+                <input type="text" placeholder="Mahalle, Sokak, No..." required>
+                <div class="grid-2">
+                    <div><label>Şehir</label><input type="text" placeholder="İstanbul" required></div>
+                    <div><label>Posta Kodu</label><input type="text" id="zipCode" placeholder="34000" maxlength="5" required></div>
+                </div>
+                <label>Kart Bilgileri</label>
+                <input type="text" placeholder="Kart Üzerindeki İsim" required>
+                <input type="text" id="cardNum" placeholder="0000 0000 0000 0000" maxlength="19" required>
+                <div class="grid-2">
+                    <div><label>Son Kullanma</label><input type="text" id="cardExpiry" placeholder="AA/YY" maxlength="5" required></div>
+                    <div><label>CVV</label><input type="text" id="cardCvv" placeholder="***" maxlength="3" required></div>
+                </div>
+                <button type="submit" class="buy-btn" style="margin-top: 25px; background: var(--accent-color); color: white; border: none;">SİPARİŞİ TAMAMLA</button>
+            </form>
+        </div>
+    </div>
+
+    <nav>
+        <div class="logo" onclick="openVideo()">DENİZ GEAR</div>
+        <div class="nav-actions">
+            <div class="search-container">
+                <input type="text" id="productSearch" class="search-input" placeholder="Ürün ara..." onkeyup="handleSearch()">
+            </div>
+            <div class="login-trigger" id="userBtn" onclick="openLogin()">GİRİŞ</div>
+            <div class="cart-status" onclick="toggleCart()">SEPET (<span id="cart-count">0</span>)</div>
+        </div>
+    </nav>
+
+    <div id="cart-panel">
+        <div style="margin-bottom: 30px;">
+            <span class="close-btn" onclick="toggleCart()">✕</span>
+            <h3>SEPETİNİZ</h3>
+        </div>
+        <div id="cart-items" style="margin: 20px 0; min-height: 200px;"></div>
+        <hr style="border: 0; border-top: 1px solid rgba(0,0,0,0.1); margin: 20px 0;">
+        <div style="display: flex; justify-content: space-between; font-weight: bold; font-size: 1.2rem;">
+            <span>TOPLAM:</span>
+            <span id="total-price" style="color: var(--accent-color);">0 TL</span>
+        </div>
+        <button class="buy-btn" style="margin-top: 30px; background: #1a1a1a; color: white; border: none;" onclick="startCheckout()">ÖDEMEYE GEÇ</button>
+    </div>
+
+    <div class="container">
+        <section class="hero">
+            <h1>PREMIUM GEAR</h1>
+            <p style="color: var(--accent-color); letter-spacing: 5px; font-weight: 600; font-size: 0.9rem;">ELITE ESPORTS SOLUTIONS</p>
+        </section>
+
+        <div class="category-filter">
+            <button class="filter-btn active" id="btn-all" onclick="filterProducts('all', this)">HEPSİ</button>
+            <button class="filter-btn" onclick="filterProducts('mouse', this)">MOUSE</button>
+            <button class="filter-btn" onclick="filterProducts('keyboard', this)">KLAVYE</button>
+            <button class="filter-btn" onclick="filterProducts('audio', this)">SES</button>
+            <button class="filter-btn" onclick="filterProducts('mousepad', this)">MOUSEPAD</button>
+            <button class="filter-btn" onclick="filterProducts('monitor', this)">EKRAN / YAYIN</button>
+        </div>
+        
+        <div class="product-grid" id="mainGrid">
+            <div class="card" data-category="mouse">
+                <img src="/home/hp/Masaüstü/proje/atka9.jpg">
+                <h3>Atk-A9-Pro Wireless</h3>
+                <p style="color: var(--text-dim); font-size: 0.85rem;">8000Hz Polling / 45g Ultra Light</p>
+                <div class="price">2.450 TL</div>
+                <button class="buy-btn" onclick="addToCart('Atk-A9-Pro Wireless', 2450, event)">SEPETE EKLE</button>
+            </div>
+            
+            <div class="card" data-category="mouse">
+                <img src="https://koctas-img.mncdn.com/mnpadding/300/300/ffffff/productimages/5003151122/5003151122_1_MC/9501633445938_1772524852604.jpg">
+                <h3>Razer Viper V3 Pro</h3>
+                <p style="color: var(--text-dim); font-size: 0.85rem;">Focus Pro 35K Optical Sensor</p>
+                <div class="price">5.100 TL</div>
+                <button class="buy-btn" onclick="addToCart('Razer Viper V3', 5100, event)">SEPETE EKLE</button>
+            </div>
+            
+            <div class="card" data-category="mouse">
+                <img src="https://cdn.vatanbilgisayar.com/Upload/PRODUCT/steelseries/thumb/137436-1_large.jpg">
+                <h3>Rival 3</h3>
+                <p style="color: var(--text-dim); font-size: 0.85rem;">8500Dpi Truemove Core Optik Sens</p>
+                <div class="price">2.100 TL</div>
+                <button class="buy-btn" onclick="addToCart('Rival 3', 2100, event)">SEPETE EKLE</button>
+            </div>
+
+            <div class="card" data-category="mouse">
+                <img src="https://resource.logitechg.com/c_fill,q_auto,f_auto,dpr_1.0/d_transparent.gif/content/dam/gaming/en/products/pro-x-superlight-2/new-gallery-assets-2025/pro-x-superlight-2-mice-top-angle-pink-gallery-1-new.png">
+                <h3>Logitech G Pro X Superlight 2</h3>
+                <p style="color: var(--text-dim); font-size: 0.85rem;">LIGHTFORCE Hybrid Switches</p>
+                <div class="price">4.850 TL</div>
+                <button class="buy-btn" onclick="addToCart('Logitech G Pro X', 4850, event)">SEPETE EKLE</button>
+            </div>
+
+            <div class="card" data-category="mouse">
+                <img src="https://wraithesports.com/cdn/shop/files/frostlord-medium.png?v=1765875288&width=1920">
+                <h3>Finalmouse UltralightX</h3>
+                <p style="color: var(--text-dim); font-size: 0.85rem;">Carbon Fiber / 29 Gram</p>
+                <div class="price">8.900 TL</div>
+                <button class="buy-btn" onclick="addToCart('Finalmouse ULX', 8900, event)">SEPETE EKLE</button>
+            </div>
+
+            <div class="card" data-category="mouse">
+                <img src="https://static.sinerji.gen.tr/Images/MD/X81-image-10.jpg">
+                <h3>Zowie EC2-CW</h3>
+                <p style="color: var(--text-dim); font-size: 0.85rem;">Ergonomic / Wireless</p>
+                <div class="price">4.200 TL</div>
+                <button class="buy-btn" onclick="addToCart('Zowie EC2-CW', 4200, event)">SEPETE EKLE</button>
+            </div>
+
+            <div class="card" data-category="keyboard">
+                <img src="https://www.keebmonkey.com/cdn/shop/files/wave_75_on.png?v=1775099996&width=3000">
+                <h3>Wave-75 Mechanical</h3>
+                <p style="color: var(--text-dim); font-size: 0.85rem;">Hot-swap / Gasket Mount</p>
+                <div class="price">3.900 TL</div>
+                <button class="buy-btn" onclick="addToCart('Wave-75 Mechanical', 3900, event)">SEPETE EKLE</button>
+            </div>
+
+            <div class="card" data-category="keyboard">
+                <img src="https://m.media-amazon.com/images/I/61Zwr6hCkmL.jpg">
+                <h3>Apex Pro TKL (2024)</h3>
+                <p style="color: var(--text-dim); font-size: 0.85rem;">OmniPoint 2.0 Switches</p>
+                <div class="price">6.250 TL</div>
+                <button class="buy-btn" onclick="addToCart('Apex Pro TKL', 6250, event)">SEPETE EKLE</button>
+            </div>
+
+            <div class="card" data-category="keyboard">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ0Ru2m0iiQFsJoBNDMN9o6WjyAP2Nu8YjC_Q&s">
+                <h3>Wooting 60HE+</h3>
+                <p style="color: var(--text-dim); font-size: 0.85rem;">Analog Hall Effect</p>
+                <div class="price">7.800 TL</div>
+                <button class="buy-btn" onclick="addToCart('Wooting 60HE+', 7800, event)">SEPETE EKLE</button>
+            </div>
+
+            <div class="card" data-category="keyboard">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTJynJQdOQkPX9q748qqhRpjItIXcNdDM_Qog&s">
+                <h3>Keychron Q1 Pro</h3>
+                <p style="color: var(--text-dim); font-size: 0.85rem;">CNC Aluminum / Wireless</p>
+                <div class="price">5.700 TL</div>
+                <button class="buy-btn" onclick="addToCart('Keychron Q1 Pro', 5700, event)">SEPETE EKLE</button>
+            </div>
+
+            <div class="card" data-category="keyboard">
+                <img src="https://m.media-amazon.com/images/I/51ZYXE2t8wL._AC_UF1000,1000_QL80_.jpg">
+                <h3>Ducky One 3 Mini</h3>
+                <p style="color: var(--text-dim); font-size: 0.85rem;">QUACK Mechanics</p>
+                <div class="price">3.150 TL</div>
+                <button class="buy-btn" onclick="addToCart('Ducky One 3', 3150, event)">SEPETE EKLE</button>
+            </div>
+
+            <div class="card" data-category="audio">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTquVQEq5nEgN3YnGlkZwFiSZDPCx-TARj3Fg&s">
+                <h3>Logitech G pro X 2 Lightspeed</h3>
+                <p style="color: var(--text-dim); font-size: 0.85rem;">Graphene Drivers / Wireless</p>
+                <div class="price">8.200 TL</div>
+                <button class="buy-btn" onclick="addToCart('Logitech G Pro X 2', 8200, event)">SEPETE EKLE</button>
+            </div>
+
+            <div class="card" data-category="audio">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTquVQEq5nEgN3YnGlkZwFiSZDPCx-TARj3Fg&s">
+                <h3>HD 660S2 Studio</h3>
+                <p style="color: var(--text-dim); font-size: 0.85rem;">Open Back Audiophile</p>
+                <div class="price">12.400 TL</div>
+                <button class="buy-btn" onclick="addToCart('Sennheiser HD 660S2', 12400, event)">SEPETE EKLE</button>
+            </div>
+
+            <div class="card" data-category="audio">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSh9jmZZBZyUC4gKWmj95ZOjF19uZYIsqEqqg&s">
+                <h3>Beyerdynamic DT 990 Pro</h3>
+                <p style="color: var(--text-dim); font-size: 0.85rem;">250 Ohm Studio Reference</p>
+                <div class="price">12.800 TL</div>
+                <button class="buy-btn" onclick="addToCart('DT 990 Pro', 12800, event)">SEPETE EKLE</button>
+            </div>
+
+            <div class="card" data-category="audio">
+                <img src="https://m.media-amazon.com/images/I/61Eqdt502lL.jpg">
+                <h3>SteelSeries Arctis Nova Pro</h3>
+                <p style="color: var(--text-dim); font-size: 0.85rem;">ANC / Hi-Res Audio</p>
+                <div class="price">9.200 TL</div>
+                <button class="buy-btn" onclick="addToCart('Arctis Nova Pro', 9200, event)">SEPETE EKLE</button>
+            </div>
+
+            <div class="card" data-category="mousepad">
+                <img src="https://m.media-amazon.com/images/I/61-yKMXMpYL._AC_UF1000,1000_QL80_.jpg">
+                <h3>X-Ray Pad Aqua Control</h3>
+                <p style="color: var(--text-dim); font-size: 0.85rem;">900x400mm Hybrid Surface</p>
+                <div class="price">850 TL</div>
+                <button class="buy-btn" onclick="addToCart('X-Ray Pad', 850, event)">SEPETE EKLE</button>
+            </div>
+
+            <div class="card" data-category="mousepad">
+                <img src="https://m.media-amazon.com/images/I/81AMJJkFYkL._AC_UF350,350_QL80_.jpg">
+                <h3>Artisan Hien FX Soft</h3>
+                <p style="color: var(--text-dim); font-size: 0.85rem;">Japanese High-End Surface</p>
+                <div class="price">2.100 TL</div>
+                <button class="buy-btn" onclick="addToCart('Artisan Hien', 2100, event)">SEPETE EKLE</button>
+            </div>
+
+            <div class="card" data-category="mousepad">
+                <img src="https://www.maxgaming.com/bilder/artiklar/zoom/30262_1.jpg?m=1723195640">
+                <h3>LGG Saturn Pro</h3>
+                <p style="color: var(--text-dim); font-size: 0.85rem;">Premium Control Pad / Poron</p>
+                <div class="price">2500 TL</div>
+                <button class="buy-btn" onclick="addToCart('Saturn Pro', 2500, event)">SEPETE EKLE</button>
+            </div>
+
+            <div class="card" data-category="mousepad">
+                <img src="https://m.media-amazon.com/images/I/81IpeNTsGPL.jpg">
+                <h3>SkyPAD Glass 3.0</h3>
+                <p style="color: var(--text-dim); font-size: 0.85rem;">Tempered Glass Speed Pad</p>
+                <div class="price">5.800 TL</div>
+                <button class="buy-btn" onclick="addToCart('SkyPAD 3.0', 5800, event)">SEPETE EKLE</button>
+            </div>
+
+            <div class="card" data-category="monitor">
+                <img src="https://www.reletechdigital.com/cdn/shop/files/reletech-240hz-lg-qd-oled-gaming-monitor-r27qd-nightmare-9818799.png?v=1766475126&width=1946">
+                <h3>Reletech - 27 OLED 240Hz</h3>
+                <p style="color: var(--text-dim); font-size: 0.85rem;">0.03ms GtG / 1440p QD-OLED</p>
+                <div class="price">18.750 TL</div>
+                <button class="buy-btn" onclick="addToCart('Reletech OLED', 18750, event)">SEPETE EKLE</button>
+            </div>
+
+            <div class="card" data-category="monitor">
+                <img src="https://cdn.cimri.io/image/1000x1000/benq-zowie-xl2566k-24-5-inc-360hz-0-5ms-oyuncu-monitoru_863058824.jpg">
+                <h3>BenQ Zowie XL2566K</h3>
+                <p style="color: var(--text-dim); font-size: 0.85rem;">360Hz / DyAc+ Fast TN</p>
+                <div class="price">15.900 TL</div>
+                <button class="buy-btn" onclick="addToCart('Zowie XL2566K', 15900, event)">SEPETE EKLE</button>
+            </div>
+
+            <div class="card" data-category="monitor">
+                <img src="https://www.donanimhaber.com/cache-v2/?t=20230417154444&width=-1&text=0&path=https://www.donanimhaber.com/images/images/haber/158943/src/dell-dunyanin-ilk-500-hz-monitorunu-tanitti158943_2.jpg">
+                <h3>Alienware AW2524H</h3>
+                <p style="color: var(--text-dim); font-size: 0.85rem;">500Hz / Reflex Latency Analyzer</p>
+                <div class="price">32.400 TL</div>
+                <button class="buy-btn" onclick="addToCart('Alienware 500Hz', 32400, event)">SEPETE EKLE</button>
+            </div>
+
+            <div class="card" data-category="monitor">
+                <img src="https://reimg-teknosa-cloud-prod.mncdn.com/mnresize/600/600/productimage/789722358/789722358_1_MC/cfcd8cda91ae4670939e8cb4818c4a49.jpg">
+                <h3>Shure SM7B Mic</h3>
+                <p style="color: var(--text-dim); font-size: 0.85rem;">Legendary Dynamic Vocal Mic</p>
+                <div class="price">14.600 TL</div>
+                <button class="buy-btn" onclick="addToCart('Shure SM7B', 14600, event)">SEPETE EKLE</button>
+            </div>
+
+            <div class="card" data-category="monitor">
+                <img src="https://m.media-amazon.com/images/I/61gtdFnK+UL._AC_UF1000,1000_QL80_.jpg">
+                <h3>Elgato Stream Deck MK.2</h3>
+                <p style="color: var(--text-dim); font-size: 0.85rem;">15 LCD Keys / Custom Control</p>
+                <div class="price">4.200 TL</div>
+                <button class="buy-btn" onclick="addToCart('Stream Deck', 4200, event)">SEPETE EKLE</button>
+            </div>
+
+            <div class="card" data-category="monitor">
+                <img src="https://www.musiclightmarket.com/wp-content/uploads/tc-helicon-goxlr-mini-usb-yayinci-mikseri-9052-1.jpg">
+                <h3>GoXLR Mixer</h3>
+                <p style="color: var(--text-dim); font-size: 0.85rem;">Professional Audio Interface</p>
+                <div class="price">8.950 TL</div>
+                <button class="buy-btn" onclick="addToCart('GoXLR', 8950, event)">SEPETE EKLE</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <div class="logo" style="margin-bottom: 20px;">DENİZ GEAR</div>
+                <p style="font-size: 0.85rem; color: var(--text-dim); line-height: 1.6;">
+                    Elite e-spor ekipmanları ve profesyonel oyuncu çözümleri. En yeni teknolojileri dünyayla aynı anda kapınıza getiriyoruz.
+                </p>
+            </div>
+            <div class="footer-col">
+                <h4>Hızlı Erişim</h4>
+                <ul>
+                    <li>Hakkımızda</li>
+                    <li>Sıkça Sorulan Sorular</li>
+                    <li>Kargo Takip</li>
+                    <video id="benimVideom" width="320" height="240" style="display:none;" controls>
+  <source src="/home/hp/İndirilenler/kokhan.mp4" type="video/mp4">
+  Tarayıcınız video etiketini desteklemiyor.
+</video>
+
+<ul>
+    <li style="cursor:pointer; color:blue;" onclick="videoyuOynat()">İletişim</li>
+</ul>
+
+<script>
+function videoyuOynat() {
+    var v = document.getElementById("benimVideom");
+    v.style.display = "block"; // Videoyu görünür yap
+    v.play(); // Oynatmayı başlat
+}
+</script>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Kategoriler</h4>
+                <ul>
+                    <li>Profesyonel Mouse</li>
+                    <li>Mekanik Klavye</li>
+                    <li>Oyun Kulaklıkları</li>
+                    <li>Yayıncı Ekipmanları</li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Bize Ulaşın</h4>
+                <p style="font-size: 0.85rem; color: var(--text-dim);">E-posta: support@denizgear.com</p>
+                <p style="font-size: 0.85rem; color: var(--text-dim);">Adres: Beşiktaş, İstanbul / TR</p>
+            </div>
+        </div>
+        <div class="footer-copy">
+            &copy; 2026 DENİZ GEAR | TÜM HAKLARI SAKLIDIR.
+        </div>
+    </footer>
+
+    <script>
+        let cart = JSON.parse(localStorage.getItem('denizGearCart')) || [];
+
+        function handleSearch() {
+            const query = document.getElementById('productSearch').value.toLowerCase();
+            const cards = document.querySelectorAll('.card');
+            const filterBtns = document.querySelectorAll('.filter-btn');
+
+            if(query.length > 0) {
+                filterBtns.forEach(btn => btn.classList.remove('active'));
+                document.getElementById('btn-all').classList.add('active');
+            }
+
+            cards.forEach(card => {
+                const title = card.querySelector('h3').innerText.toLowerCase();
+                const desc = card.querySelector('p').innerText.toLowerCase();
+                
+                if(title.includes(query) || desc.includes(query)) {
+                    card.style.display = 'flex';
+                    card.style.animation = 'cardIn 0.3s ease forwards';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        function filterProducts(category, btn) {
+            const cards = document.querySelectorAll('.card');
+            const buttons = document.querySelectorAll('.filter-btn');
+            
+            document.getElementById('productSearch').value = "";
+            buttons.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            cards.forEach(card => {
+                const cardCat = card.getAttribute('data-category');
+                if(category === 'all' || cardCat === category) {
+                    card.style.display = 'flex';
+                    card.style.animation = 'cardIn 0.4s ease forwards';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        function updateCartUI() {
+            const list = document.getElementById('cart-items');
+            const count = document.getElementById('cart-count');
+            const total = document.getElementById('total-price');
+            list.innerHTML = '';
+            let totalVal = 0, totalQty = 0;
+            cart.forEach((item, index) => {
+                totalVal += item.price * item.qty;
+                totalQty += item.qty;
+                list.innerHTML += `
+                    <div class="cart-item">
+                        <div>
+                            <div style="font-weight:600">${item.name}</div>
+                            <div style="font-size:0.8rem; color:var(--text-dim)">${item.qty} adet x ${item.price.toLocaleString()} TL</div>
+                        </div>
+                        <span style="color:#ff4444; cursor:pointer; font-weight:bold;" onclick="removeItem(${index})">KALDIR</span>
+                    </div>`;
+            });
+            count.innerText = totalQty;
+            total.innerText = totalVal.toLocaleString() + ' TL';
+            localStorage.setItem('denizGearCart', JSON.stringify(cart));
+        }
+
+        function addToCart(name, price, event) {
+            const item = cart.find(i => i.name === name);
+            if(item) item.qty++; else cart.push({name, price, qty: 1});
+            updateCartUI();
+            showToast("Ürün sepete eklendi!");
+            const btn = event.target;
+            const originalText = btn.innerText;
+            btn.innerText = "EKLENDİ ✓";
+            btn.style.borderColor = "#28a745"; btn.style.color = "#28a745";
+            setTimeout(() => { btn.innerText = originalText; btn.style.borderColor = ""; btn.style.color = ""; }, 1500);
+        }
+
+        function openVideo() { document.getElementById('videoModal').style.display = 'flex'; document.getElementById('promoVideo').play(); }
+        function closeVideo() { const m = document.getElementById('videoModal'); const v = document.getElementById('promoVideo'); m.style.display = 'none'; v.pause(); v.currentTime = 0; }
+        function removeItem(index) { cart.splice(index, 1); updateCartUI(); }
+        function toggleCart() { document.getElementById('cart-panel').classList.toggle('active'); }
+        function openLogin() { document.getElementById('loginModal').style.display = 'flex'; }
+        function startCheckout() { if(cart.length === 0) return alert("Sepet boş!"); toggleCart(); document.getElementById('checkoutModal').style.display = 'flex'; }
+        function closeModals() { document.querySelectorAll('.modal-overlay').forEach(m => m.style.display = 'none'); document.getElementById('promoVideo').pause(); }
+
+        function handleLogin() {
+            const email = document.getElementById('loginEmail').value;
+            if(email.includes('@')) { document.getElementById('userBtn').innerText = email.split('@')[0].toUpperCase(); closeModals(); showToast("Hoş geldiniz!"); }
+            else alert("Geçerli bir e-posta girin.");
+        }
+
+        function handlePayment(e) {
+            e.preventDefault();
+            showToast("Siparişiniz Hazırlanıyor!");
+            setTimeout(() => {
+                cart = []; updateCartUI(); closeModals();
+                alert("Ödeme onaylandı! Sipariş numaranız: #DG" + Math.floor(Math.random()*9000+1000));
+            }, 1000);
+        }
+
+        function showToast(msg) {
+            const t = document.getElementById('toast');
+            t.innerText = msg; t.classList.add('visible');
+            setTimeout(() => t.classList.remove('visible'), 3000);
+        }
+
+        document.getElementById('cardNum').addEventListener('input', e => {
+            let val = e.target.value.replace(/\D/g, '');
+            e.target.value = (val.match(/.{1,4}/g)?.join(' ') || '').substring(0, 19);
+        });
+
+        document.getElementById('cardExpiry').addEventListener('input', e => {
+            let val = e.target.value.replace(/\D/g, '');
+            if (val.length > 2) val = val.substring(0, 2) + '/' + val.substring(2, 4);
+            e.target.value = val.substring(0, 5);
+        });
+
+        updateCartUI();
+    </script>
+</body>
+</html>
